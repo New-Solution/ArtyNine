@@ -56,6 +56,73 @@ const STUDIO_PHOTOS: { file: string; en: string; ar: string }[] = [
   { file: 'studio-12.jpg', en: 'The pottery room mid-session, trays of thrown cups drying', ar: 'غرفة الفخار أثناء الورشة وصواني الأكواب تجف' }
 ];
 
+/* "Our Services" — the client's own list, word for word, in their order.
+   Six groups, 30 services. Don't reword, shorten or reorder without the
+   client. */
+type Line = { en: string; ar: string };
+const SERVICE_GROUPS: (Line & { items: Line[] })[] = [
+  {
+    en: 'Painting Activities', ar: 'أنشطة التلوين',
+    items: [
+      { en: 'Canvas Painting', ar: 'التلوين على الكانفس' },
+      { en: 'Keychain Painting', ar: 'تلوين الميداليات' },
+      { en: 'Mirror Painting', ar: 'تلوين المرايات' },
+      { en: 'Frame Painting', ar: 'تلوين الفريمات' },
+      { en: 'Tote Bag Painting', ar: 'تلوين التوت باق' },
+      { en: 'T-Shirt Painting', ar: 'تلوين التيشيرتات' },
+      { en: 'Tray Painting', ar: 'تلوين التباسي' },
+      { en: 'Ready-to-Paint Pottery', ar: 'فخارات جاهزة للتلوين' },
+      { en: 'Puzzle Painting', ar: 'تلوين البزل' },
+      { en: 'Mosaic Art', ar: 'الموزاييك' }
+    ]
+  },
+  {
+    en: 'Pottery Services', ar: 'خدمات الفخار',
+    items: [
+      { en: 'Pottery Class With Instructor', ar: 'كلاس فخار مع مدرب' },
+      { en: 'Pottery Class Without Instructor', ar: 'كلاس فخار بدون مدرب' },
+      { en: 'Pottery Courses', ar: 'كورسات تعليم الفخار' },
+      { en: 'Extra Clay', ar: 'إكسترا كلاي' },
+      { en: 'Pottery Colors', ar: 'ألوان الفخار' },
+      { en: 'Custom Pottery Orders', ar: 'طلبات الفخار حسب التصميم' },
+      { en: 'Pottery Firing', ar: 'حرق الفخار' },
+      { en: 'Pottery Firing & Glazing', ar: 'حرق الفخار مع القليز' },
+      { en: 'Air-Dry Clay', ar: 'الفخار الهوائي' }
+    ]
+  },
+  {
+    en: 'Art Courses', ar: 'كورسات الرسم',
+    items: [
+      { en: 'Oil Painting Course', ar: 'كورس تعليم الرسم بالألوان الزيتية' }
+    ]
+  },
+  {
+    en: 'Celebrations & Gifts', ar: 'الاحتفالات والهدايا',
+    items: [
+      { en: 'Celebrations & Parties', ar: 'الاحتفالات' },
+      { en: 'Gift Cards', ar: 'قفت كارد' },
+      { en: 'Gift Wrapping', ar: 'تغليف الهدايا' }
+    ]
+  },
+  {
+    en: 'Events & Bookings', ar: 'الفعاليات والحجوزات',
+    items: [
+      { en: 'Seasonal Events', ar: 'فعاليات موسمية' },
+      { en: 'Corporate Bookings', ar: 'حجوزات الشركات' },
+      { en: 'School Trips', ar: 'رحلات المدارس' },
+      { en: 'Space Rental', ar: 'استئجار المساحة' },
+      { en: 'Workshops', ar: 'ورش عمل' }
+    ]
+  },
+  {
+    en: 'Café', ar: 'الكافيه',
+    items: [
+      { en: 'Beverages', ar: 'مشروبات' },
+      { en: 'Desserts', ar: 'حلويات' }
+    ]
+  }
+];
+
 export const AboutSection: React.FC = () => {
   const { setCustomerTab, setWorkshopsInitialCategory } = useApp();
   const { t } = useLanguage();
@@ -66,44 +133,10 @@ export const AboutSection: React.FC = () => {
     setCustomerTab('workshops');
   };
 
-  /* [CONFIRM WITH CLIENT] — the services list and the one-liners below are a
-     starting point. Add, remove or reword entries once the client confirms
-     what Arty offers. A row carries a small photo only where the studio has a
-     real one for it; the others are text, which is honest rather than a
-     stock stand-in. */
-  const services: { title: string; desc: string; photo?: string }[] = [
-    {
-      title: t('Pottery wheel', 'عجلة الفخار'),
-      desc: t('Center, throw and shape your own clay pieces on the wheel.', 'شكّل قطعك الفخارية بنفسك على عجلة الفخار.'),
-      photo: img('hero/studio-09.jpg')
-    },
-    {
-      title: t('Hand-building', 'التشكيل اليدوي'),
-      desc: t('Pinch, coil and slab clay into anything you can imagine.', 'شكّل الطين بيديك بالقرص واللفائف والشرائح كما تتخيّل.')
-    },
-    {
-      title: t('Painting', 'الرسم'),
-      desc: t('Canvas, acrylics and colour, guided step by step.', 'لوحات وألوان أكريليك، مع توجيه خطوة بخطوة.'),
-      photo: img('hero/studio-08.jpg')
-    },
-    {
-      title: t('Workshops', 'الورش'),
-      desc: t('Small, hands-on classes for every age and skill level.', 'ورش عملية بأعداد محدودة لكل الأعمار والمستويات.')
-    },
-    {
-      title: t('Birthday parties', 'حفلات أعياد الميلاد'),
-      desc: t('Creative celebrations with art, balloons and cake.', 'احتفالات إبداعية بالفن والبالونات والكيك.')
-    },
-    {
-      title: t('Private events', 'الفعاليات الخاصة'),
-      desc: t('Team-building, gatherings and custom events, made to measure.', 'بناء الفريق والتجمعات والفعاليات المخصصة حسب طلبك.'),
-      photo: img('custom-events.jpg')
-    },
-    {
-      title: t('Café', 'المقهى'),
-      desc: t('Fresh coffee and a cozy corner while you create.', 'قهوة طازجة وركن دافئ بينما تبدع.')
-    }
-  ];
+  const services = SERVICE_GROUPS.map(group => ({
+    title: t(group.en, group.ar),
+    items: group.items.map(item => t(item.en, item.ar))
+  }));
 
   return (
     <div className="animate-in fade-in duration-300">
@@ -257,22 +290,17 @@ export const AboutSection: React.FC = () => {
             </div>
 
             <ul className="border-t border-brand-clay lg:col-span-7 lg:mt-14">
-              {services.map(service => (
-                <li key={service.title} className="flex items-center gap-5 border-b border-brand-clay py-5 text-start sm:py-6">
-                  <div className="min-w-0 flex-1">
-                    <h3 className="font-display text-xl font-semibold text-brand-charcoal sm:text-2xl">{service.title}</h3>
-                    <p className="mt-1 text-[15px] leading-relaxed text-brand-ink">{service.desc}</p>
-                  </div>
-                  {service.photo && (
-                    /* The row's title already says what it shows. */
-                    <img
-                      src={service.photo}
-                      alt=""
-                      className="h-16 w-16 shrink-0 rounded-xl object-cover sm:h-20 sm:w-24"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  )}
+              {/* One row per group: the group name, then its services. One
+                  column on a phone so long names (especially in Arabic) never
+                  squeeze; two columns from sm up so the long groups stay short. */}
+              {services.map(group => (
+                <li key={group.title} className="border-b border-brand-clay py-5 text-start sm:py-6">
+                  <h3 className="font-display text-xl font-semibold text-brand-charcoal sm:text-2xl">{group.title}</h3>
+                  <ul className="mt-2.5 grid grid-cols-1 gap-y-1.5 sm:grid-cols-2 sm:gap-x-8">
+                    {group.items.map(item => (
+                      <li key={item} className="text-[15px] leading-relaxed text-brand-ink">{item}</li>
+                    ))}
+                  </ul>
                 </li>
               ))}
             </ul>
