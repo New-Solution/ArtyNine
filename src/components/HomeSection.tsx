@@ -22,7 +22,7 @@ import {
 } from './ui/CtaSectionWithGallery';
 import { formatDate } from '../utils/calendarConfig';
 import { selectFeaturedWorkshops, recentBookingsWindow } from '../utils/featuredWorkshops';
-import { STUDIO_PHONE, STUDIO_PHONE_TEL, STUDIO_WHATSAPP_URL, STUDIO_WHATSAPP_DISPLAY, STUDIO_EMAIL, CAFE_ADDRESS, CAFE_ADDRESS_AR, CAFE_MAPS_URL } from '../utils/studioConfig';
+import { STUDIO_PHONE, STUDIO_PHONE_TEL, STUDIO_WHATSAPP_URL, STUDIO_WHATSAPP_DISPLAY, STUDIO_EMAIL, STUDIO_ADDRESS, STUDIO_ADDRESS_AR, STUDIO_MAPS_URL } from '../utils/studioConfig';
 import { StudioHours } from './ui/StudioHours';
 import { localizedText } from '../utils/localizedText';
 import { durationLabel, ageRangeLabel } from '../utils/workshopMetaLabel';
@@ -916,7 +916,7 @@ export const HomeSection: React.FC = () => {
                   <div className="border-t border-brand-clay py-4">
                     <dt className="text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-muted">{t('Address', 'العنوان')}</dt>
                     <dd className="mt-1.5 text-brand-charcoal">
-                      {t(CAFE_ADDRESS, CAFE_ADDRESS_AR)}
+                      {t(STUDIO_ADDRESS, STUDIO_ADDRESS_AR)}
                     </dd>
                   </div>
                 </Reveal>
@@ -967,7 +967,7 @@ export const HomeSection: React.FC = () => {
                 transition={{ delay: 0.15, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
               >
                 <AnimatedMap
-                  href={CAFE_MAPS_URL}
+                  href={STUDIO_MAPS_URL}
                   label={t('Arty Café Jeddah', 'آرتي كافيه جدة')}
                   coordinates="21.5897° N, 39.1288° E"
                   className="h-72 md:h-96"
