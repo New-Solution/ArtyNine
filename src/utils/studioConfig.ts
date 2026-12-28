@@ -41,6 +41,17 @@ export const STUDIO_VAT_NO = '312288880100003';
 
 export const STUDIO_MAPS_URL = 'https://maps.app.goo.gl/Br4QagaCrPKeJ8EW8';
 
+/*
+ * The café's street address as shown on the home page's "Slow down & visit
+ * us" block and its map card (client-confirmed, Dec 2026). Kept apart from
+ * STUDIO_ADDRESS, which the Contact page shows as the company's address.
+ */
+export const CAFE_ADDRESS = 'Prince Nayef Street, Al Zahra District, Jeddah, Saudi Arabia';
+export const CAFE_ADDRESS_AR = 'شارع الأمير نايف، حي الزهراء، جدة، المملكة العربية السعودية';
+/** The café's map pin. */
+export const CAFE_COORDINATES = { lat: 21.5896987, lng: 39.1288228 } as const;
+export const CAFE_MAPS_URL = `https://maps.google.com/?q=${CAFE_COORDINATES.lat},${CAFE_COORDINATES.lng}`;
+
 /**
  * Opening hours, every day. Rendered by <StudioHours />, which writes the
  * Arabic as Arabic (مساءً / منتصف الليل, not PM / AM) and isolates only the

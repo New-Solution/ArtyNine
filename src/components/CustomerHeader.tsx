@@ -182,8 +182,8 @@ export const CustomerFooter: React.FC = () => {
       brandName="Arty Café"
       tagline={t('Jeddah Art & Clay', 'جدة للفن والطين')}
       blurb={t(
-        'Jeddah’s cozy creative sanctuary. Crafting memories, pouring fine coffee, and molding mud into masterworks since 2021.',
-        'ملاذ جدة الإبداعي. نصنع الذكريات، ونقدّم قهوة مختصة، ونحوّل الطين إلى تحف منذ ٢٠٢١.'
+        'Jeddah’s cozy creative sanctuary. Crafting memories, pouring fine coffee, and molding mud into masterworks since 2018.',
+        'ملاذ جدة الإبداعي. نصنع الذكريات، ونقدّم قهوة مختصة، ونحوّل الطين إلى تحف منذ ٢٠١٨.'
       )}
       socialLinks={[
         {

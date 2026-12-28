@@ -113,7 +113,7 @@ export const AboutArtyTeaser: React.FC<Props> = ({ onLearnMore }) => {
             className="absolute -bottom-2 end-2 z-20 flex h-20 w-20 rotate-12 flex-col items-center justify-center rounded-full bg-brand-terracotta text-center text-brand-cream shadow-button sm:h-24 sm:w-24"
           >
             <span className="text-[9px] font-semibold uppercase tracking-[0.14em] sm:text-[10px]">{t('Since', 'منذ')}</span>
-            <span className="font-display text-xl font-semibold leading-none ltr-numerals sm:text-2xl">2021</span>
+            <span className="font-display text-xl font-semibold leading-none ltr-numerals sm:text-2xl">2018</span>
           </div>
 
           {/* Hand-drawn squiggle and spark. */}
